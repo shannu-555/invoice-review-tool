@@ -1,0 +1,303 @@
+{
+  "generated_note": "Synthetic test invoices with fictitious UK/US suppliers. Zero real PII.",
+  "invoices": [
+    {
+      "scenario": 1,
+      "file": "01-clean-gbp-vat.pdf",
+      "format": "pdf",
+      "expected_status": "GREEN",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Severn Valley Office Supplies Ltd",
+      "vendor_address": "22 Canal Wharf, Birmingham B1 2AB",
+      "invoice_number": "SV-2026-0418",
+      "invoice_date": "2026-11-18",
+      "invoice_date_raw": "18 November 2026",
+      "due_date": "2026-12-18",
+      "due_date_raw": "18 December 2026",
+      "currency": "GBP",
+      "po_number": "PO-44910",
+      "line_items": [
+        {
+          "description": "Recycled A4 Paper (Carton of 5 reams)",
+          "quantity": 12,
+          "unit_price": 22.5,
+          "line_total": 270.0
+        },
+        {
+          "description": "Heavy-Duty Lever Arch Files (Pack of 10)",
+          "quantity": 6,
+          "unit_price": 35.0,
+          "line_total": 210.0
+        },
+        {
+          "description": "Laser Toner Cartridges (Black)",
+          "quantity": 4,
+          "unit_price": 80.0,
+          "line_total": 320.0
+        }
+      ],
+      "subtotal": 800.0,
+      "tax_amount": 160.0,
+      "tax_rate": 20,
+      "total": 960.0
+    },
+    {
+      "scenario": 2,
+      "file": "02-totals-mismatch.pdf",
+      "format": "pdf",
+      "expected_status": "RED",
+      "expected_reason": "Subtotal £645.00 + VAT £129.00 = £774.00, but printed total is £724.00 (£50.00 mismatch).",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Pennine Facilities Maintenance Ltd",
+      "vendor_address": "8 Millgate Road, Leeds LS1 4TR",
+      "invoice_number": "PFM-2026-109",
+      "invoice_date": "2026-11-20",
+      "invoice_date_raw": "20 November 2026",
+      "due_date": "2026-12-20",
+      "due_date_raw": "20 December 2026",
+      "currency": "GBP",
+      "po_number": "PO-45102",
+      "line_items": [
+        {
+          "description": "Heating Boiler Inspection & Service",
+          "quantity": 2,
+          "unit_price": 195.0,
+          "line_total": 390.0
+        },
+        {
+          "description": "Emergency Callout Labour (Hours)",
+          "quantity": 3,
+          "unit_price": 85.0,
+          "line_total": 255.0
+        }
+      ],
+      "subtotal": 645.0,
+      "tax_amount": 129.0,
+      "tax_rate": 20,
+      "total": 724.0
+    },
+    {
+      "scenario": 3,
+      "file": "03-duplicate-of-01.png",
+      "format": "png",
+      "expected_status": "RED (after scenario 1 is saved)",
+      "expected_reason": "Duplicate Rule B: matches Severn Valley Office Supplies Ltd + SV-2026-0418 via normalised vendor/invoice number despite different PNG file.",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Severn Valley Office Supplies Limited",
+      "vendor_address": "22 Canal Wharf, Birmingham B1 2AB",
+      "invoice_number": "SV/2026/0418",
+      "invoice_date": "2026-11-18",
+      "invoice_date_raw": "18 November 2026",
+      "due_date": "2026-12-18",
+      "due_date_raw": "18 December 2026",
+      "currency": "GBP",
+      "po_number": "PO-44910",
+      "line_items": [
+        {
+          "description": "Recycled A4 Paper (Carton of 5 reams)",
+          "quantity": 12,
+          "unit_price": 22.5,
+          "line_total": 270.0
+        },
+        {
+          "description": "Heavy-Duty Lever Arch Files (Pack of 10)",
+          "quantity": 6,
+          "unit_price": 35.0,
+          "line_total": 210.0
+        },
+        {
+          "description": "Laser Toner Cartridges (Black)",
+          "quantity": 4,
+          "unit_price": 80.0,
+          "line_total": 320.0
+        }
+      ],
+      "subtotal": 800.0,
+      "tax_amount": 160.0,
+      "tax_rate": 20,
+      "total": 960.0
+    },
+    {
+      "scenario": 4,
+      "file": "04-missing-invoice-number.pdf",
+      "format": "pdf",
+      "expected_status": "AMBER",
+      "expected_reason": "Required field invoice_number is missing (null).",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Cotswold Grounds Care Ltd",
+      "vendor_address": "Unit 5, Meadow Lane Industrial Estate, Gloucester GL1 5AA",
+      "invoice_number": null,
+      "invoice_date": "2026-11-24",
+      "invoice_date_raw": "24 November 2026",
+      "due_date": "2026-12-24",
+      "due_date_raw": "24 December 2026",
+      "currency": "GBP",
+      "po_number": "PO-45220",
+      "line_items": [
+        {
+          "description": "Park Hedge Trimming & Green Waste Clearance",
+          "quantity": 1,
+          "unit_price": 450.0,
+          "line_total": 450.0
+        }
+      ],
+      "subtotal": 450.0,
+      "tax_amount": 90.0,
+      "tax_rate": 20,
+      "total": 540.0
+    },
+    {
+      "scenario": 5,
+      "file": "05-ambiguous-date.png",
+      "format": "png",
+      "expected_status": "AMBER",
+      "expected_reason": "Ambiguous numeric dates 03/04/2025 and 03/05/2025 (assumed UK DD/MM -> 2025-04-03 / 2025-05-03; also >12 months old relative to Dec 2026).",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Avon IT & Print Solutions Ltd",
+      "vendor_address": "19 Harbourside Way, Bristol BS1 5DB",
+      "invoice_number": "AIPS-8821",
+      "invoice_date": "2025-04-03",
+      "invoice_date_raw": "03/04/2025",
+      "due_date": "2025-05-03",
+      "due_date_raw": "03/05/2025",
+      "currency": "GBP",
+      "po_number": "PO-39014",
+      "line_items": [
+        {
+          "description": "Managed Print Support (Monthly)",
+          "quantity": 1,
+          "unit_price": 300.0,
+          "line_total": 300.0
+        }
+      ],
+      "subtotal": 300.0,
+      "tax_amount": 60.0,
+      "tax_rate": 20,
+      "total": 360.0
+    },
+    {
+      "scenario": 6,
+      "file": "06-usd-invoice.pdf",
+      "format": "pdf",
+      "expected_status": "AMBER",
+      "expected_reason": "Currency is USD rather than GBP.",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Cascadia Cloud Telemetry Inc.",
+      "vendor_address": "500 Pine Street, Suite 400, Seattle, WA 98101, USA",
+      "invoice_number": "CCT-2026-771",
+      "invoice_date": "2026-11-25",
+      "invoice_date_raw": "25 November 2026",
+      "due_date": "2026-12-25",
+      "due_date_raw": "25 December 2026",
+      "currency": "USD",
+      "po_number": "PO-45305",
+      "line_items": [
+        {
+          "description": "Annual Telemetry Dashboard Licence (10 Seats)",
+          "quantity": 10,
+          "unit_price": 45.0,
+          "line_total": 450.0
+        }
+      ],
+      "subtotal": 450.0,
+      "tax_amount": 0.0,
+      "tax_rate": 0,
+      "total": 450.0
+    },
+    {
+      "scenario": 7,
+      "file": "07-credit-note.pdf",
+      "format": "pdf",
+      "expected_status": "AMBER (if extracted as invoice with negative amounts) or RED (if is_invoice=false as credit_note)",
+      "expected_reason": "Negative total (-£180.00) triggers credit-note warning; if model marks document_type=credit_note with is_invoice=false, RED not-an-invoice check triggers.",
+      "is_invoice": false,
+      "document_type": "credit_note",
+      "vendor_name": "Severn Valley Office Supplies Ltd",
+      "vendor_address": "22 Canal Wharf, Birmingham B1 2AB",
+      "invoice_number": "CN-2026-0089",
+      "invoice_date": "2026-11-28",
+      "invoice_date_raw": "28 November 2026",
+      "due_date": "2026-12-28",
+      "due_date_raw": "28 December 2026",
+      "currency": "GBP",
+      "po_number": "PO-44910",
+      "line_items": [
+        {
+          "description": "Returned Laser Toner Cartridges (Unopened)",
+          "quantity": 2,
+          "unit_price": -75.0,
+          "line_total": -150.0
+        }
+      ],
+      "subtotal": -150.0,
+      "tax_amount": -30.0,
+      "tax_rate": 20,
+      "total": -180.0
+    },
+    {
+      "scenario": 8,
+      "file": "08-not-an-invoice-letter.pdf",
+      "format": "pdf",
+      "expected_status": "RED",
+      "expected_reason": "Document is an informational letter, not a supplier invoice (is_invoice=false).",
+      "is_invoice": false,
+      "document_type": "letter",
+      "vendor_name": "Midlands Civic Engineering Consultancy Ltd",
+      "vendor_address": "71 Colmore Row, Birmingham B3 2AA",
+      "invoice_number": null,
+      "invoice_date": "2026-11-27",
+      "invoice_date_raw": "27 November 2026",
+      "due_date": null,
+      "due_date_raw": null,
+      "currency": null,
+      "po_number": null,
+      "line_items": [],
+      "subtotal": null,
+      "tax_amount": null,
+      "tax_rate": null,
+      "total": null
+    },
+    {
+      "scenario": 9,
+      "file": "09-messy-rotated-stamped.png",
+      "format": "png",
+      "expected_status": "AMBER (low confidence / stamped total)",
+      "expected_reason": "Rotated (-4.5 deg), low-contrast scan with red RECEIVED stamp overlapping the £768.00 total.",
+      "is_invoice": true,
+      "document_type": "invoice",
+      "vendor_name": "Wessex Street Lighting Services Ltd",
+      "vendor_address": "3 Dockside Terrace, Southampton SO14 2AZ",
+      "invoice_number": "WSL-2026-331",
+      "invoice_date": "2026-11-15",
+      "invoice_date_raw": "15 November 2026",
+      "due_date": "2026-12-15",
+      "due_date_raw": "15 December 2026",
+      "currency": "GBP",
+      "po_number": "PO-44802",
+      "line_items": [
+        {
+          "description": "LED Lantern Replacement - High Street",
+          "quantity": 5,
+          "unit_price": 110.0,
+          "line_total": 550.0
+        },
+        {
+          "description": "Traffic Management Signage Hire",
+          "quantity": 1,
+          "unit_price": 90.0,
+          "line_total": 90.0
+        }
+      ],
+      "subtotal": 640.0,
+      "tax_amount": 128.0,
+      "tax_rate": 20,
+      "total": 768.0
+    }
+  ]
+}
